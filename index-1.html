@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zar3ty | From Farm to Factory</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a href="#home" class="logo">🌿 Zar3ty</a>
+  <button id="menuBtn" class="menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav id="menu">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#how">How It Works</a><a href="#market">Marketplace</a><a href="#services">Services</a><a href="#contact">Contact</a>
+    <button class="btn small" data-auth>Login / Sign Up</button>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div>
+    <h1>From Farm to Factory, Connecting Growth.</h1>
+    <p>Connecting farmers directly with businesses to make agricultural trading easier, fairer, and more reliable.</p>
+    <button class="btn" data-auth="farmer">Join as a Farmer</button>
+    <button class="btn light" data-auth="buyer">Join as a Buyer</button>
+  </div>
+</section>
+
+<section id="about">
+  <div class="split">
+    <div>
+      <h2>The crops exist. The connection is missing.</h2>
+      <p>Egyptian farmers struggle to reach reliable buyers and get fair prices. Businesses struggle to find suppliers with the right quantity and quality, on time. The result is wasted time, higher costs and spoiled crops.</p>
+      <p>Zar3ty puts both sides on one platform: factories, suppliers, restaurants, cafés, supermarkets, and Nile cruises &amp; boats buy directly from farmers, with clear prices and documented agreements.</p>
+    </div>
+    <div class="photo" data-emoji="🌾"><img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800&q=70" alt="Crops growing in a field"></div>
+  </div>
+  <div class="grid four" id="benefits"></div>
+  <div class="grid three stats">
+    <p><b>8.6M+</b>tonnes of Egyptian agricultural exports, 2024</p>
+    <p><b>18%</b>of Egypt’s workforce in agriculture, 2024</p>
+    <p><b>13.7%</b>of Egypt’s GDP from agriculture, 2024</p>
+  </div>
+</section>
+
+<section id="how" class="sage">
+  <h2>How it works</h2>
+  <ol class="steps" id="steps"></ol>
+</section>
+
+<section id="market">
+  <h2>Marketplace</h2>
+  <p>Sample listings and prices for demonstration only.</p>
+  <div class="tools">
+    <input id="search" type="search" placeholder="Search crops or locations" aria-label="Search products">
+    <div id="filters"></div>
+  </div>
+  <div class="grid three" id="products"></div>
+</section>
+
+<section id="services" class="sage">
+  <h2>Services</h2>
+  <div class="grid three" id="serviceList"></div>
+  <p class="note">Prototype: no real payments, transport or inspections are connected.</p>
+</section>
+
+<section id="dashboard">
+  <h2>Try the dashboards</h2>
+  <div class="tabs">
+    <button data-role="farmer">Farmer</button><button data-role="buyer">Buyer</button>
+  </div>
+  <div id="farmerView" class="grid two">
+    <form id="productForm" class="card" novalidate>
+      <h3>Add a new product</h3>
+      <input name="name" placeholder="Crop name" aria-label="Crop name">
+      <select name="category" aria-label="Category"><option>Vegetables</option><option>Fruits</option><option>Grains</option><option>Other</option></select>
+      <input name="price" type="number" min="1" step="0.5" placeholder="Price per kg (EGP)" aria-label="Price per kg">
+      <input name="qty" type="number" min="1" placeholder="Quantity (kg)" aria-label="Quantity">
+      <input name="location" placeholder="Location" aria-label="Location">
+      <button class="btn">Add product</button>
+    </form>
+    <div class="card"><h3>Your listed crops</h3><ul id="myCrops"></ul></div>
+    <div class="card wide"><h3>Incoming orders</h3><ul id="incoming"></ul></div>
+  </div>
+  <div id="buyerView" class="card">
+    <h3>Your submitted orders</h3><ul id="myOrders"></ul>
+    <a class="btn" href="#market">Browse products</a>
+  </div>
+</section>
+
+<section id="why" class="dark">
+  <h2>Why choose Zar3ty?</h2>
+  <div class="grid three" id="advantages"></div>
+</section>
+
+<section id="sdg">
+  <h2>Sustainable Development Goals</h2>
+  <div class="grid three">
+    <article class="card sdg" style="--c:#DDA63A"><h3>SDG 2: Zero Hunger</h3><p>Supports farm production and improves access to food.</p></article>
+    <article class="card sdg" style="--c:#A21942"><h3>SDG 8: Decent Work and Economic Growth</h3><p>Better marketing opportunities and income for farmers.</p></article>
+    <article class="card sdg" style="--c:#BF8B2E"><h3>SDG 12: Responsible Consumption and Production</h3><p>Reduces crop waste and improves the supply chain.</p></article>
+  </div>
+</section>
+
+<section id="contact" class="sage">
+  <h2>Contact us</h2>
+  <form id="contactForm" class="card narrow" novalidate>
+    <label>Name<input name="name"></label>
+    <label>Email<input name="email" type="email"></label>
+    <label>Message<textarea name="message" rows="4"></textarea></label>
+    <button class="btn">Submit</button>
+  </form>
+</section>
+</main>
+
+<footer>
+  <b class="logo">🌿 Zar3ty</b>
+  <p><a href="#about">About</a> <a href="#market">Marketplace</a> <a href="#services">Services</a> <a href="#dashboard">Dashboards</a> <a href="#contact">Contact</a></p>
+  <small>Student project prototype. All marketplace data is sample data.</small>
+</footer>
+
+<button id="cartBtn" class="btn cart-btn">🛒 Order <span id="count">0</span></button>
+<aside id="cart" hidden>
+  <button class="close" aria-label="Close">✕</button>
+  <h3>Your order</h3>
+  <ul id="cartList"></ul>
+  <p><b id="total"></b></p>
+  <button class="btn" id="submitOrder">Submit order</button>
+</aside>
+
+<dialog id="auth">
+  <form id="authForm" novalidate>
+    <h3>Demo sign up / login</h3>
+    <label>Email<input name="email" type="email"></label>
+    <label>I am a<select name="role"><option value="farmer">Farmer</option><option value="buyer">Buyer</option></select></label>
+    <p class="note">No account is created and no password is needed.</p>
+    <button class="btn">Continue</button>
+    <button type="button" class="btn light" id="authClose">Cancel</button>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
